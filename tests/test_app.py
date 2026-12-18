@@ -70,6 +70,27 @@ def test_invalid_questions_rejected(question):
     assert response.status_code == 422
 
 
+def test_search_returns_evidence_without_answer_generation(monkeypatch, tmp_path):
+    def mocked_search(question, **kwargs):
+        assert question == "Find pilot authority"
+        return {
+            "top20": [{"chunk_id": "c1", "source": "faa.pdf", "page": 2, "text": "Evidence"}],
+            "top5": [{"chunk_id": "c1", "source": "faa.pdf", "page": 2, "text": "Evidence"}],
+        }
+
+    application = app_module.create_app(
+        answer_handler=lambda *args, **kwargs: pytest.fail("Answer handler should not run"),
+        search_handler=mocked_search,
+    )
+    response = TestClient(application).post(
+        "/search",
+        json={"question": "Find pilot authority", "mode": "hybrid", "reranker": True},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["top20"][0]["page"] == 2
+
+
 @pytest.mark.parametrize(
     "trace_id",
     ["../secret", "%2e%2e%2fsecret", "not-a-uuid", "11111111-1111-1111-1111-111111111111"],

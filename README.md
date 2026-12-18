@@ -61,9 +61,13 @@ Copy-Item .env.example .env
 python -m uvicorn app:app --reload
 ```
 
-Open `http://127.0.0.1:8000` for the one-page interface. The API provides
-`GET /health`, `POST /ask`, and `GET /trace/{id}`. Answers use retrieved
-document chunks only and are written to `storage/traces/<id>.json`.
+Open `http://127.0.0.1:8000` for the research interface. It includes hybrid,
+vector, and BM25 modes; an evidence-only source explorer; answer copying;
+local recent-question history; citation summaries; retrieved-passage score cards;
+and trace links. The API provides `GET /health`, `POST /ask`, `POST /search`,
+and `GET /trace/{id}`. `POST /search` performs retrieval only, without calling
+the LLM. Answers use retrieved document chunks only and are written to
+`storage/traces/<id>.json`.
 The app loads `.env` from the project folder. Never commit `.env`; it is ignored
 by Git.
 
