@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroCite</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17212b; background: #f3f6f8; }
+    body { max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { margin-bottom: .25rem; }
+    .muted { color: #536575; }
+    form, .panel { background: white; border: 1px solid #d5dee5; border-radius: 10px; padding: 1rem; margin: 1rem 0; }
+    textarea { box-sizing: border-box; width: 100%; min-height: 6rem; padding: .75rem; font: inherit; }
+    button, select { font: inherit; padding: .55rem .8rem; }
+    button { background: #075985; color: white; border: 0; border-radius: 5px; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .75rem; }
+    .chunk { border-top: 1px solid #d5dee5; padding: .8rem 0; }
+    .chunk pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: .5rem 0 0; }
+    .score { font-size: .9rem; color: #536575; }
+    #status[role="alert"] { color: #a11; }
+    #answer { white-space: pre-wrap; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AeroCite</h1>
+    <p class="muted">Ask a question about the indexed aviation documents.</p>
+  </header>
+  <form id="ask-form">
+    <label for="question">Question</label>
+    <textarea id="question" name="question" maxlength="2000" required></textarea>
+    <div class="controls">
+      <label for="mode">Search</label>
+      <select id="mode" name="mode">
+        <option value="hybrid">Hybrid</option>
+        <option value="vector">Vector</option>
+        <option value="bm25">BM25</option>
+      </select>
+      <label><input id="reranker" type="checkbox" checked> Rerank</label>
+      <button id="submit" type="submit">Ask</button>
+    </div>
+  </form>
+  <p id="status" class="muted" role="status" aria-live="polite"></p>
+  <main id="results" hidden>
+    <section class="panel">
+      <h2>Answer</h2>
+      <p id="answer"></p>
+      <p><strong>Cited pages:</strong> <span id="citations"></span></p>
+      <p><a id="trace-link">View trace</a></p>
+    </section>
+    <section class="panel">
+      <h2>Retrieved chunks and scores</h2>
+      <div id="chunks"></div>
+    </section>
+  </main>
+  <script>
+    "use strict";
+
+    const form = document.getElementById("ask-form");
+    const submitButton = document.getElementById("submit");
+    const status = document.getElementById("status");
+    const results = document.getElementById("results");
+
+    function showText(element, value) {
+      element.textContent = value == null ? "" : String(value);
+    }
+
+    function addChunk(container, chunk, rank) {
+      const article = document.createElement("article");
+      article.className = "chunk";
+      const heading = document.createElement("h3");
+      showText(heading, `${rank}. ${chunk.source} — page ${chunk.page}`);
+      const scores = document.createElement("p");
+      scores.className = "score";
+      showText(scores,
+        `vector: ${chunk.vector_score ?? "n/a"} | BM25: ${chunk.bm25_score ?? "n/a"} | ` +
+        `RRF: ${chunk.rrf_score ?? "n/a"} | reranker: ${chunk.reranker_score ?? "n/a"}`);
+      const text = document.createElement("pre");
+      showText(text, chunk.text);
+      article.append(heading, scores, text);
+      container.append(article);
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      results.hidden = true;
+      status.removeAttribute("role");
+      showText(status, "Loading answer and sources…");
+      submitButton.disabled = true;
+
+      try {
+        const response = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: document.getElementById("question").value,
+            mode: document.getElementById("mode").value,
+            reranker: document.getElementById("reranker").checked
+          })
+        });
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.detail || `Request failed (${response.status})`);
+        }
+
+        showText(document.getElementById("answer"), payload.answer);
+        const citations = payload.answer.match(/\[[^,\]\n]+, page \d+\]/g) || [];
+        showText(document.getElementById("citations"), citations.length ? citations.join("; ") : "None");
+        const traceLink = document.getElementById("trace-link");
+        traceLink.href = `/trace/${encodeURIComponent(payload.id)}`;
+        const chunkContainer = document.getElementById("chunks");
+        chunkContainer.replaceChildren();
+        (payload.top20 || []).forEach((chunk, index) => addChunk(chunkContainer, chunk, index + 1));
+        results.hidden = false;
+        status.setAttribute("role", "status");
+        showText(status, "Answer ready.");
+      } catch (error) {
+        status.setAttribute("role", "alert");
+        showText(status, `Error: ${error.message}`);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

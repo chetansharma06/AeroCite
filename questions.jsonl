@@ -1,0 +1,12 @@
+{"question_id":"direct-01","category":"direct","question":"","answerable":true,"expected_answer":"","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}
+{"question_id":"direct-02","category":"direct","question":"","answerable":true,"expected_answer":"","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}
+{"question_id":"direct-03","category":"direct","question":"","answerable":true,"expected_answer":"","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}
+{"question_id":"reworded-01","category":"reworded","question":"","answerable":true,"expected_answer":"","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}
+{"question_id":"reworded-02","category":"reworded","question":"","answerable":true,"expected_answer":"","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}
+{"question_id":"table-01","category":"table","question":"","answerable":true,"expected_answer":"","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}
+{"question_id":"table-02","category":"table","question":"","answerable":true,"expected_answer":"","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}
+{"question_id":"two-sections-01","category":"across_two_sections","question":"","answerable":true,"expected_answer":"","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}
+{"question_id":"two-sections-02","category":"across_two_sections","question":"","answerable":true,"expected_answer":"","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}
+{"question_id":"exact-code-01","category":"exact_code","question":"","answerable":true,"expected_answer":"","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}
+{"question_id":"not-answerable-01","category":"not_answerable","question":"","answerable":false,"expected_answer":"Not found in the documents","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}
+{"question_id":"not-answerable-02","category":"not_answerable","question":"","answerable":false,"expected_answer":"Not found in the documents","expected_pages":[],"oracle_passage":"","oracle_source":"","oracle_page":null}

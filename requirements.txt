@@ -1,0 +1,8 @@
+PyMuPDF>=1.24,<2
+pytest>=8,<9
+sentence-transformers>=3.0,<6
+rank-bm25>=0.2.2,<0.3
+numpy>=1.26,<3
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
+python-dotenv>=1.0,<2

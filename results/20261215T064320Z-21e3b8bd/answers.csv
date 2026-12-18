@@ -1,0 +1,13 @@
+﻿question_id,category,question,expected_answer,actual_answer,expected_pages,retrieved_pages,recall_at_20,recall_at_5,correct_refusal,time_seconds,status,error
+direct-01,direct,,,,[],[],,,,,skipped,Question is blank; fill in the template question.
+direct-02,direct,,,,[],[],,,,,skipped,Question is blank; fill in the template question.
+direct-03,direct,,,,[],[],,,,,skipped,Question is blank; fill in the template question.
+reworded-01,reworded,,,,[],[],,,,,skipped,Question is blank; fill in the template question.
+reworded-02,reworded,,,,[],[],,,,,skipped,Question is blank; fill in the template question.
+table-01,table,,,,[],[],,,,,skipped,Question is blank; fill in the template question.
+table-02,table,,,,[],[],,,,,skipped,Question is blank; fill in the template question.
+two-sections-01,across_two_sections,,,,[],[],,,,,skipped,Question is blank; fill in the template question.
+two-sections-02,across_two_sections,,,,[],[],,,,,skipped,Question is blank; fill in the template question.
+exact-code-01,exact_code,,,,[],[],,,,,skipped,Question is blank; fill in the template question.
+not-answerable-01,not_answerable,,Not found in the documents,,[],[],,,,,skipped,Question is blank; fill in the template question.
+not-answerable-02,not_answerable,,Not found in the documents,,[],[],,,,,skipped,Question is blank; fill in the template question.
